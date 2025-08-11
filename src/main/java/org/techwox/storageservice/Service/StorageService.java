@@ -8,6 +8,7 @@ import org.techwox.storageservice.Repository.StorageRepo;
 import org.techwox.storageservice.util.ImageUtil;
 
 import java.io.IOException;
+import java.util.Optional;
 
 @Service
 public class StorageService {
@@ -24,5 +25,11 @@ public class StorageService {
            return "file uploaded successfully:"+file.getOriginalFilename();
        }
        return null;
+    }
+
+    public  byte[] downloadImage(String fileName){
+        Optional<ImageData> dbImage = repo.findByName(fileName);
+        byte[] images = ImageUtil.decompressImage(dbImage.get().getImageData());
+        return images;
     }
 }
